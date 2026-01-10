@@ -39,7 +39,8 @@ bun run check:watch      # Run svelte-check in watch mode
 
 **Tauri Development**
 ```bash
-bun run tauri dev        # Run full Tauri app in development (starts frontend dev server + Rust backend)
+bun run tauri:dev        # Run Tauri app with i3 compatibility (recommended on Linux)
+bun run tauri dev        # Run full Tauri app in development (may need WEBKIT_DISABLE_COMPOSITING_MODE=1 on i3)
 bun run tauri build      # Build production application for current platform
 ```
 
@@ -58,6 +59,20 @@ cargo clippy             # Lint Rust code
 - **Before Dev/Build**: Tauri automatically runs `bun run dev` (dev) or `bun run build` (production) before starting
 - **TypeScript**: Frontend uses TypeScript with strict type checking via `svelte-check`
 - **Rust Crate Name**: The library is named `moddey_pdf_lib` (note underscore, not hyphen) to avoid Windows naming conflicts
+
+## Linux/i3 Window Manager Compatibility
+
+**IMPORTANT**: This app requires software rendering when running on i3 (tiling window manager) due to WebKit GBM buffer issues.
+
+```bash
+# Recommended: Use the convenience script
+bun run tauri:dev
+
+# Or set the environment variable manually
+WEBKIT_DISABLE_COMPOSITING_MODE=1 bun run tauri dev
+```
+
+Without this environment variable, the window will appear as a grey/blank screen. This is a known issue with hardware acceleration in WebKit on tiling window managers.
 
 ## Frontend-Backend Communication
 

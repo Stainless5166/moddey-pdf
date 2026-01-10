@@ -1,0 +1,45 @@
+{
+  "name": "moddey-pdf",
+  "version": "0.1.0",
+  "description": "The Agile Manx PDF Engine - A high-performance desktop utility for medical and financial document processing",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Stainless5166/moddey-pdf.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Stainless5166/moddey-pdf/issues"
+  },
+  "homepage": "https://github.com/Stainless5166/moddey-pdf#readme",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "tauri": "tauri",
+    "tauri:dev": "WEBKIT_DISABLE_COMPOSITING_MODE=1 tauri dev"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@tanstack/svelte-query": "^6.0.14",
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-opener": "^2",
+    "fabric": "^7.1.0",
+    "lucide-svelte": "^0.562.0",
+    "pdfjs-dist": "^5.4.530"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^3.0.6",
+    "@sveltejs/kit": "^2.9.0",
+    "@sveltejs/vite-plugin-svelte": "^5.0.0",
+    "@tauri-apps/cli": "^2",
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "svelte": "^5.0.0",
+    "svelte-check": "^4.0.0",
+    "tailwindcss": "^4.1.18",
+    "typescript": "~5.6.2",
+    "vite": "^6.0.3"
+  }
+}
