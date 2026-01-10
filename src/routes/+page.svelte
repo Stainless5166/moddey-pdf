@@ -3,15 +3,23 @@
 	// Main application page
 
 	import { onMount } from 'svelte';
-	import { getStartupFile, validatePdfFile, setCurrentFile } from '$lib/tauri-commands';
+	import {
+		getStartupFile,
+		validatePdfFile,
+		setCurrentFile,
+		getPdfBytes,
+		exitApp
+	} from '$lib/tauri-commands';
 	import FilePickerModal from '$lib/components/FilePickerModal.svelte';
 	import ErrorModal from '$lib/components/ErrorModal.svelte';
+	import PDFViewer from '$lib/components/PDFViewer.svelte';
 
 	let isLoading = $state(true);
 	let showFilePicker = $state(false);
 	let errorMessage = $state<string | null>(null);
 	let currentFile = $state<string | null>(null);
 	let pageCount = $state<number | null>(null);
+	let pdfBytes = $state<Uint8Array | null>(null);
 
 	async function handleFileSelection(filePath: string) {
 		isLoading = true;
@@ -25,6 +33,11 @@
 				currentFile = filePath;
 				pageCount = result.page_count;
 				await setCurrentFile(filePath);
+
+				// Load PDF bytes for rendering
+				const bytes = await getPdfBytes();
+				pdfBytes = bytes;
+
 				console.log('PDF loaded successfully:', filePath, `(${result.page_count} pages)`);
 			} else {
 				errorMessage = result.error || 'Invalid PDF file';
@@ -68,8 +81,29 @@
 			console.error('Startup error:', error);
 			errorMessage = `Failed to initialize: ${error}`;
 			isLoading = false;
+			showFilePicker = true;
 		}
 	});
+
+	function openFileDialog() {
+		showFilePicker = true;
+	}
+
+	async function handleClose() {
+		try {
+			await exitApp();
+		} catch (error) {
+			console.error('Failed to exit app:', error);
+			// Fallback to window.close()
+			window.close();
+		}
+	}
+
+	function getFileName(path: string | null): string | undefined {
+		if (!path) return undefined;
+		const parts = path.split(/[/\\]/);
+		return parts[parts.length - 1];
+	}
 </script>
 
 <main>
@@ -78,22 +112,19 @@
 			<h1>Moddey</h1>
 			<p class="status">Loading PDF...</p>
 		</div>
-	{:else if currentFile}
-		<div class="container">
-			<h1>Moddey</h1>
-			<p class="tagline">The Agile Manx PDF Engine</p>
-			<div class="file-info">
-				<p class="filename">{currentFile}</p>
-				{#if pageCount}
-					<p class="pages">{pageCount} pages</p>
-				{/if}
-			</div>
-			<p class="status">PDF loaded successfully! Viewer coming soon...</p>
-		</div>
+	{:else if currentFile && pdfBytes && pageCount}
+		<PDFViewer
+			{pdfBytes}
+			{pageCount}
+			fileName={getFileName(currentFile)}
+			onOpenFile={openFileDialog}
+			onClose={handleClose}
+		/>
 	{:else}
 		<div class="container">
 			<h1>Moddey</h1>
 			<p class="status">No file loaded</p>
+			<button class="open-file-btn" onclick={openFileDialog}>Open PDF File</button>
 		</div>
 	{/if}
 </main>
@@ -101,11 +132,11 @@
 {#if showFilePicker}
 	<FilePickerModal
 		onFileSelected={handleFileSelection}
-		onClose={() => {
+		onClose={async () => {
 			showFilePicker = false;
 			if (!currentFile) {
 				// If no file is loaded and user cancels, close the app
-				window.close();
+				await handleClose();
 			}
 		}}
 	/>
@@ -154,22 +185,10 @@
     font-weight: 700;
   }
 
-  .tagline {
-    font-size: 1.25rem;
-    margin: 0 0 2rem 0;
-    color: #666;
-    font-style: italic;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .tagline {
-      color: #999;
-    }
-  }
-
   .status {
     font-size: 0.9rem;
     color: #999;
+    margin-bottom: 1.5rem;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -178,44 +197,31 @@
     }
   }
 
-  .file-info {
-    margin: 2rem 0;
-    padding: 1rem;
-    background: #f5f5f5;
-    border-radius: 8px;
-    border-left: 4px solid #007aff;
+  .open-file-btn {
+    padding: 0.75rem 1.5rem;
+    background: #007aff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .open-file-btn:hover {
+    background: #0066cc;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
   }
 
   @media (prefers-color-scheme: dark) {
-    .file-info {
-      background: #2a2a2a;
+    .open-file-btn {
+      background: #0066cc;
     }
-  }
 
-  .filename {
-    font-family: 'Courier New', monospace;
-    font-size: 0.9rem;
-    word-break: break-all;
-    margin: 0 0 0.5rem 0;
-    color: #333;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .filename {
-      color: #f0f0f0;
-    }
-  }
-
-  .pages {
-    font-size: 0.85rem;
-    color: #666;
-    margin: 0;
-    font-weight: 600;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    .pages {
-      color: #999;
+    .open-file-btn:hover {
+      background: #0055aa;
     }
   }
 </style>
