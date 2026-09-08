@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { openFilePicker } from '$lib/tauri-commands';
+	import { openFilePicker, exitApp } from '$lib/tauri-commands';
 
 	interface Props {
 		onFileSelected: (filePath: string) => void;
@@ -25,12 +25,17 @@
 		}
 	}
 
-	function handleQuit() {
+	async function handleQuit() {
 		if (onClose) {
 			onClose();
 		} else {
 			// Exit the application if no close handler provided
-			window.close();
+			try {
+				await exitApp();
+			} catch (error) {
+				console.error('Failed to exit app:', error);
+				window.close();
+			}
 		}
 	}
 </script>

@@ -29,9 +29,86 @@ It isn't just a viewer; it's a faithful, local-first companion for your document
 - **Local-First**: All processing happens on-device for maximum data security
 - **Zero Network Dependencies**: Perfect for handling sensitive medical/financial data
 
+## Features
+
+### PDF Viewing
+- **High-quality rendering** with PDF.js
+- **Dual view modes:**
+  - Single-page mode (traditional)
+  - Infinite scroll mode (continuous multi-page view)
+- **Thumbnail sidebar** with page previews and navigation
+- **Page navigation:**
+  - Previous/next buttons
+  - Direct page number input
+  - Thumbnail click navigation
+  - Scroll-based page tracking (infinite mode)
+- **Zoom controls:**
+  - Zoom in/out (0.25x to 5x)
+  - Multiple fit modes (fit to width, fit to page, actual size)
+  - Live zoom percentage display
+- **Rotation controls** (clockwise/counterclockwise)
+- **Fullscreen mode**
+- **Print support**
+- **Keyboard shortcuts:**
+  - Ctrl+O (open file)
+  - Ctrl+W (close/exit)
+
+### Document Management
+- **Dual launch modes:**
+  - Standalone app with file picker
+  - CLI launch with file path argument
+- **File management controls:**
+  - Open new file
+  - Close/exit application
+  - Filename display in toolbar
+- **Proper window lifecycle:**
+  - Clean exit on window close
+  - Application terminates when display is killed
+
+### Metadata Management
+- **View PDF metadata:**
+  - Title, author, subject, keywords
+  - Creator, producer
+  - Creation and modification dates
+- **Edit and update metadata fields**
+- **Save changes back to PDF file**
+- **Collapsible sidebar panel**
+
+### Encryption & Security
+- **Check PDF encryption status**
+- **Decrypt password-protected PDFs**
+- **Encryption interface** (backend placeholder for future implementation)
+- **Save decrypted files** with custom output paths
+
+### User Interface
+- **Clean, modern interface** with dark mode support
+- **Multiple sidebars:**
+  - Thumbnail sidebar (left)
+  - Tools sidebar (right) - metadata and encryption
+- **Responsive toolbar** with intuitive controls
+- **View mode toggles:**
+  - Single page / infinite scroll
+  - Show/hide thumbnails
+  - Show/hide tools sidebar
+- **Visual feedback:**
+  - Active page highlighting in thumbnails
+  - Page numbers in infinite scroll mode
+  - Loading states and error handling
+
 ## Project Status
 
-This project is in **initial setup phase**. See [Roadmap.md](./Roadmap.md) and [todo.md](./todo.md) for planned features and current development tasks.
+**Phase 1 Complete!** ✅ The application now has full PDF viewing capabilities with advanced controls, metadata editing, and encryption tools.
+
+**Upcoming Development:**
+- **Phase 2:** Document editing & management (page operations, bookmarks, merging)
+- **Phase 3:** Text selection, search, and form filling
+- **Phase 4:** OCR and scanner integration
+- **Phase 5:** Advanced security, redaction, and digital signing
+- **Phase 6:** Document sanitization and version comparison
+- **Phase 7:** Professional polish and testing
+- **Phase 8:** Advanced features and integrations
+
+See the comprehensive [Roadmap.md](./Roadmap.md) for detailed feature planning.
 
 ## Development
 
@@ -83,10 +160,6 @@ bun run tauri:dev
 ```
 
 See [CLAUDE.md](./CLAUDE.md) for technical details.
-
-## License
-
-Apache 2.0 - Professional, patent-safe, and encourages wide adoption while protecting from legal friction.
 
 ## Name Origin
 
