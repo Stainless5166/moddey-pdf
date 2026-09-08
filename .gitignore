@@ -43,6 +43,10 @@ vite.config.ts.timestamp-*
 # Tauri bundle output
 src-tauri/target/release/bundle/
 
+# Symlink to the built binary + packaged .deb, both left at repo root by tauri build
+/moddey-pdf
+*.deb
+
 # PDF test files and sensitive documents
 # Do not commit test PDFs that may contain PII or sensitive data
 test-pdfs/
